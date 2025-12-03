@@ -1,0 +1,71 @@
+[
+  {
+    "id": "a9b65999-c735-4f36-a7ee-0c95c6173408",
+    "translations": {
+      "es": {
+        "name": "Desarrollo",
+        "description": "Artículos relacionados con desarrollo web"
+      },
+      "en": {
+        "name": "Development",
+        "description": "Articles related to web development"
+      }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+    "imageAltTitle": {
+      "es": "Código de programación en la pantalla de un ordenador portátil",
+      "en": "Programming code on a laptop screen"
+    },
+    "parentId": null,
+    "slugs": {
+      "es": "desarrollo",
+      "en": "development"
+    }
+  },
+  {
+    "id": "c77afa23-f825-4984-a8d9-32c9f133fd43",
+    "translations": {
+      "es": {
+        "name": "Astro.js",
+        "description": "Tutoriales y guías sobre Astro.js"
+      },
+      "en": {
+        "name": "Astro.js",
+        "description": "Tutorials and guides about Astro.js"
+      }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "imageAltTitle": {
+      "es": "Vista de la tierra desde el espacio con redes digitales conectadas",
+      "en": "View of earth from space with connected digital networks"
+    },
+    "parentId": null,
+    "slugs": {
+      "es": "astro",
+      "en": "astro"
+    }
+  },
+  {
+    "id": "0b9ce242-6b67-4468-b8d6-7350b57cc0fd",
+    "translations": {
+      "es": {
+        "name": "SEO",
+        "description": "Optimización para motores de búsqueda"
+      },
+      "en": {
+        "name": "SEO",
+        "description": "Search Engine Optimization"
+      }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=1200&q=80",
+    "imageAltTitle": {
+      "es": "Lupa enfocando gráficos de crecimiento digital",
+      "en": "Magnifying glass focusing on digital growth charts"
+    },
+    "parentId": null,
+    "slugs": {
+      "es": "seo",
+      "en": "seo"
+    }
+  }
+]
