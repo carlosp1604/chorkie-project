@@ -3,6 +3,7 @@ import { t } from '@/translations'
 import { ARTICLES_PATH } from '@/modules/Shared/Infrastructure/Frontend/Paths'
 import { buildRelativeUrl } from '@/modules/Shared/Infrastructure/Frontend/Url'
 import type { Locale } from '@/config/i18n.config'
+import Button from './Button.astro'
 
 interface Props {
   lang: Locale
@@ -24,18 +25,21 @@ const submitButtonTitle = await t(lang, 'articles', 'articles_page_search_bar_su
   <label for="search-input" class="sr-only">
     {inputLabelTitle}
   </label>
+
   <input
+    required
     type="search"
     id="search-input"
     name="title"
     placeholder={inputPlaceholderTitle}
-    class="[&::-webkit-search-cancel-button]:appearance-none min-w-0 w-full px-4 py-2 rounded-md bg-app-surface text-app-text placeholder-app-text-secondary focus:bg-app-hover outline-none"
+    class="peer [&::-webkit-search-cancel-button]:appearance-none min-w-0 w-full px-4 py-2 rounded-md bg-app-surface text-app-text placeholder-app-text-secondary focus:bg-app-hover outline-none"
   />
 
-  <button
+  <Button
     type="submit"
-    class="px-4 py-2 font-medium text-white bg-app-brand-primary rounded-lg hover:bg-app-brand-secondary duration-300 cursor-pointer"
+    variant="button"
+    class="peer-invalid:pointer-events-none peer-invalid:bg-app-surface peer-invalid:text-app-text-secondary"
   >
     {submitButtonTitle}
-  </button>
+  </Button>
 </form>

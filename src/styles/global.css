@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:wght@400;600;700&display=swap');
+
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -9,27 +11,27 @@
     }
 
     .heading-1 {
-        @apply text-xl md:text-2xl font-bold tracking-tight leading-tight text-balance;
+        @apply font-heading text-xl md:text-2xl font-bold tracking-tight leading-tight text-balance;
     }
 
     .heading-2 {
-        @apply text-base md:text-lg font-semibold tracking-tight leading-tight text-balance;
+        @apply font-heading text-base md:text-lg font-semibold tracking-tight leading-tight text-balance;
     }
 
     .heading-3 {
-        @apply text-base md:text-lg font-medium leading-snug tracking-tight;
+        @apply font-heading text-base md:text-lg font-medium leading-snug tracking-tight;
     }
 
     .text-lead {
-        @apply text-base sm:text-lg leading-relaxed font-normal tracking-normal text-pretty;
+        @apply font-sans text-base sm:text-lg leading-relaxed font-normal tracking-normal text-pretty;
     }
 
     .text-body {
-        @apply text-sm md:text-base leading-relaxed tracking-normal text-pretty;
+        @apply font-sans text-sm md:text-base leading-relaxed tracking-normal text-pretty;
     }
 
     .text-meta {
-        @apply text-sm md:text-base text-app-text-secondary leading-snug tracking-wide font-normal tabular-nums;
+        @apply font-sans text-sm md:text-base text-app-text-secondary leading-snug tracking-wide font-normal tabular-nums;
     }
 }
 
@@ -38,7 +40,7 @@ html {
 }
 
 ::selection {
-    background-color: #3b82f6;
+    background-color: #008F7A;
     color: white;
 }
 
@@ -67,30 +69,34 @@ html {
     --tw-prose-headings: var(--color-app-text);
     --tw-prose-lead: var(--color-app-text-secondary);
     --tw-prose-bold: var(--color-app-text);
-    --tw-prose-counters: var(--color-app-text);
-    --tw-prose-bullets: var(--color-app-text);
-    --tw-prose-hr: var(--color-app-border, #e5e7eb);
+    --tw-prose-counters: var(--color-app-brand-primary);
+    --tw-prose-bullets: var(--color-app-brand-secondary);
+    --tw-prose-hr: var(--color-app-border);
     --tw-prose-quotes: var(--color-app-text);
-    --tw-prose-quote-borders: var(--color-app-text-secondary);
+    --tw-prose-quote-borders: var(--color-app-brand-secondary);
     --tw-prose-captions: var(--color-app-text-secondary);
-    --tw-prose-code: var(--color-app-text);
+    --tw-prose-code: var(--color-app-brand-primary);
     --tw-prose-pre-code: var(--color-app-text);
-    --tw-prose-pre-bg: var(--color-app-brand-secondary, #f3f4f6);
-    --tw-prose-th-borders: var(--color-app-border, #e5e7eb);
-    --tw-prose-td-borders: var(--color-app-border, #e5e7eb);
+    --tw-prose-pre-bg: var(--color-app-surface);
+    --tw-prose-th-borders: var(--color-app-border);
+    --tw-prose-td-borders: var(--color-app-border);
 
     --tw-prose-links: var(--color-app-link);
 
     p {
-        @apply text-pretty leading-relaxed tracking-normal;
+        @apply font-sans text-pretty leading-relaxed tracking-normal;
     }
 
     a {
-        @apply font-bold underline decoration-app-link underline-offset-2 transition-opacity;
+        @apply font-bold underline decoration-app-brand-secondary/50 underline-offset-2 transition-all;
         color: var(--color-app-link);
     }
     a:hover {
-        @apply opacity-80;
+        @apply opacity-80 decoration-app-brand-secondary;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-heading text-app-text;
     }
 
     h1 {
@@ -106,18 +112,19 @@ html {
     }
 
     img {
-        @apply rounded-xl shadow-lg;
+        @apply rounded-xl shadow-lg border border-app-border;
     }
 
     pre {
-        @apply border border-app-border bg-gray-50 dark:bg-gray-900 rounded-lg;
+        @apply border border-app-border bg-app-surface rounded-lg;
     }
 }
 
 /* Design tokens base */
 @theme {
-    /* Font */
-    --font-sans: "Roboto", sans-serif;
+    /* Fonts */
+    --font-sans: "Open Sans", sans-serif;
+    --font-heading: "Poppins", sans-serif;
 
     /* Spacing scale */
     --spacing-xs: 4px;
@@ -127,10 +134,10 @@ html {
     --spacing-xl: 32px;
 
     /* Font sizes */
-    --text-sm: 0.875rem; /* 14px */
-    --text-base: 1rem;   /* 16px */
-    --text-lg: 1.125rem; /* 18px */
-    --text-xl: 1.25rem;  /* 20px */
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
 
     /* Breakpoints */
     --breakpoint-sm: 500px;
@@ -140,37 +147,36 @@ html {
     --breakpoint-xl: 1280px;
     --breakpoint-2xl: 1536px;
 
-    /* Light theme */
+    /* --- LIGHT THEME --- */
     --color-app-body: #ffffff;
-    --color-app-text: #0f0f0f;
-    --color-app-text-secondary: #606060;
-    --color-app-surface: #f2f2f2;
-    --color-app-border: #e5e5e5;
-    --color-app-hover: #e5e5e5;
-    --color-app-active: #d9d9d9;
-
-    /* Brand */
-    --color-app-brand-primary: #4f46e5;
-    --color-app-brand-secondary: #e11d48;
-    --color-app-link: #4f46e5;
+    --color-app-text: #1e293b;
+    --color-app-text-secondary: #475569;
+    --color-app-surface: #F0F4F8;
+    --color-app-border: #E2E8F0;
+    --color-app-hover: #E6EFF5;
+    --color-app-active: #CBD5E1;
+    --color-app-brand-primary: #0F4C5C;
+    --color-app-brand-secondary: #FB8B24;
+    --color-app-link: #0F4C5C;
 
     /* STATES */
-    --color-app-error: #cc0000;
+    --color-app-error: #e11d48;
+    --color-app-success: #059669;
 }
 
 /* data-theme="dark" */
 [data-theme="dark"]  {
-    --color-app-body: #0f0f0f;
-    --color-app-text: #f1f1f1;
-    --color-app-text-secondary: #aaaaaa;
-    --color-app-surface: #272727;
-    --color-app-border: #3f3f3f;
-    --color-app-hover: #3f3f3f;
-    --color-app-active: #525252;
+    --color-app-body: #0F172A;
+    --color-app-text: #F1F5F9;
+    --color-app-text-secondary: #94A3B8;
+    --color-app-surface: #1E293B;
+    --color-app-border: #334155;
+    --color-app-hover: #334155;
+    --color-app-active: #475569;
+    --color-app-brand-primary: #2DD4BF;
+    --color-app-brand-secondary: #FB8B24;
+    --color-app-link: #5EEAD4;
 
-    --color-app-brand-primary: #4f46e5;
-    --color-app-brand-secondary: #e11d48;
-    --color-app-link: #4f46e5;
-
-    --color-app-error: #ff4e45;
+    --color-app-error: #F87171;
+    --color-app-success: #059669;
 }

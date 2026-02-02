@@ -8,57 +8,83 @@ interface Props {
 
 const { lang } = Astro.props
 
-const themes = [
-  { id: 'light', label: await t(lang, 'common', 'theme_switcher_light_theme_title') },
-  { id: 'dark', label: await t(lang, 'common', 'theme_switcher_dark_theme_title') },
-  { id: 'system', label: await t(lang, 'common', 'theme_switcher_system_theme_title') }
-]
-
-const ariaLabel = await t(lang, 'common', 'theme_switcher_aria_label')
+const labelLight = await t(lang, 'common', 'theme_switcher_light_theme_title')
+const labelDark = await t(lang, 'common', 'theme_switcher_dark_theme_title')
+const labelSystem = await t(lang, 'common', 'theme_switcher_system_theme_title')
+const labelGroup = await t(lang, 'common', 'theme_switcher_aria_label')
 ---
 
-<ul
-  role="list"
-  aria-label={ariaLabel}
-  class="flex gap-1 items-center bg-app-surface rounded-md"
+<div
+  role="group"
+  aria-label={labelGroup}
+  class="flex items-center gap-1 p-0.5 md:p-1 rounded-full w-fit border bg-app-surface border-app-border"
 >
-  {
-    themes.map((theme) => (
-      <li>
-        <button
-          type="button"
-          class="theme-btn px-2 py-1 rounded text-app-text hover:underline transition-all cursor-pointer"
-          data-value={theme.id}
-          onclick={`window.setTheme('${theme.id}')`}
-        >
-          {theme.label.toUpperCase()}
-        </button>
-      </li>
-    ))
-  }
-</ul>
+  <button
+    type="button"
+    class="theme-btn p-1 md:p-1.5 rounded-full transition-all duration-200"
+    data-value="light"
+    onclick="setTheme('light')"
+    aria-label={labelLight}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="theme-btn p-1 md:p-1.5 rounded-full transition-all duration-200"
+    data-value="system"
+    onclick="setTheme('system')"
+    aria-label={labelSystem}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+      <line x1="8" y1="21" x2="16" y2="21"></line>
+      <line x1="12" y1="17" x2="12" y2="21"></line>
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="theme-btn p-1 md:p-1.5 rounded-full transition-all duration-200"
+    data-value="dark"
+    onclick="setTheme('dark')"
+    aria-label={labelDark}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
 
 <script is:inline>
   (function () {
     const stored = localStorage.getItem('theme') || 'system'
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
 
+    const activeClasses = [ 'bg-app-body', 'text-app-brand-primary', 'shadow-sm', 'pointer-events-none' ]
+    const inactiveClasses = [ 'text-app-text-secondary', 'hover:text-app-text', 'cursor-pointer' ]
+
     function applySystemTheme() {
-      document.documentElement.setAttribute('data-theme', mq.matches ? 'dark' : 'light')
+      const shouldBeDark = mq.matches
+
+      document.documentElement.setAttribute('data-theme', shouldBeDark ? 'dark' : 'light')
     }
 
     function updateUI(mode) {
       document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.remove('font-bold', 'underline')
-        btn.classList.add('text-app-text')
+        btn.classList.remove(...activeClasses)
+        btn.classList.add(...inactiveClasses)
         btn.setAttribute('aria-pressed', 'false')
       })
 
       const activeBtn = document.querySelector(`.theme-btn[data-value="${mode}"]`)
 
       if (activeBtn) {
-        activeBtn.classList.remove('text-app-text')
-        activeBtn.classList.add('font-bold', 'underline')
+        activeBtn.classList.remove(...inactiveClasses)
+        activeBtn.classList.add(...activeClasses)
         activeBtn.setAttribute('aria-pressed', 'true')
       }
     }
@@ -70,9 +96,7 @@ const ariaLabel = await t(lang, 'common', 'theme_switcher_aria_label')
       mq.addEventListener('change', applySystemTheme)
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      updateUI(stored)
-    })
+    updateUI(stored)
 
     window.setTheme = function (mode) {
       if (mode === 'light' || mode === 'dark') {

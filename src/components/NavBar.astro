@@ -1,10 +1,12 @@
 ---
-import LanguageSwitcher, { type LocaleWithHref } from './LanguageSwitcher.astro'
+import ThemeSwitcher from './ThemeSwitcher.astro'
 import { t } from '@/translations'
 import { env } from '~/env.loader'
 import { getNavItems } from '@/modules/Shared/Infrastructure/Frontend/NavItems'
 import { isActiveLink } from '@/modules/Shared/Infrastructure/Frontend/Url'
 import type { Locale } from '@/config/i18n.config'
+import type { LocaleWithHref } from './LanguageSwitcher.astro'
+import Button from './Button.astro'
 
 interface Props {
   translatedPaths?: Array<LocaleWithHref>
@@ -20,8 +22,8 @@ const navItems = await getNavItems(lang)
 
 const currentPath = Astro.url.pathname
 
-const navBarMobileAriaLabel = await t(lang, 'common', 'nav_bar_aria_label_title')
-const navBarDesktopAriaLabel = await t(lang, 'common', 'nav_bar_aria_label_title')
+const navBarMobileAriaLabel = await t(lang, 'common', 'nav_bar_mobile_aria_label_title')
+const navBarDesktopAriaLabel = await t(lang, 'common', 'nav_bar_desktop_aria_label_title')
 ---
 
 <header class="w-full bg-app-body sticky top-0 z-50">
@@ -46,26 +48,26 @@ const navBarDesktopAriaLabel = await t(lang, 'common', 'nav_bar_aria_label_title
       {navItems.map(item => {
         const active = isActiveLink(currentPath, item.href, item.exact)
         return (
-          <a
+          <Button
+            type="button"
+            variant="link"
+            active={active}
             href={item.href}
-            class:list={[
-              'px-3 py-1.5 rounded-md font-medium transition-colors duration-200',
-              active
-                ? 'bg-app-brand-primary not-dark:text-white'
-                : 'text-app-text-secondary hover:bg-app-hover'
-            ]}
           >
             {item.label}
-          </a>
+          </Button>
         )
       })}
     </nav>
 
     <div class="flex items-center gap-4 flex-shrink-0">
-      <LanguageSwitcher
-        translatedPaths={translatedPaths}
-        lang={lang}
-      />
+      <!--
+        <LanguageSwitcher
+          translatedPaths={translatedPaths}
+          lang={lang}
+        />
+      -->
+      <ThemeSwitcher lang={lang} />
     </div>
   </div>
 
@@ -77,17 +79,14 @@ const navBarDesktopAriaLabel = await t(lang, 'common', 'nav_bar_aria_label_title
       {navItems.map(item => {
         const active = isActiveLink(currentPath, item.href, item.exact)
         return (
-          <a
+          <Button
+            type="button"
+            variant="link"
+            active={active}
             href={item.href}
-            class:list={[
-              'px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors',
-              active
-                ? 'bg-app-brand-primary not-dark:text-white'
-                : 'text-app-text-secondary hover:bg-app-hover'
-            ]}
           >
             {item.label}
-          </a>
+          </Button>
         )
       })}
     </div>

@@ -1,35 +1,51 @@
 ---
 import { clsx } from 'clsx'
+import type { HTMLAttributes } from 'astro/types'
 
-interface Props {
-  variant?: 'primary' | 'secondary' | 'link'
+interface Props extends HTMLAttributes<'button'>, HTMLAttributes<'a'> {
+  variant?: 'button' | 'link'
   type?: 'button' | 'submit' | 'reset'
   href?: string
   disabled?: boolean
+  active?: boolean
 }
 
 const {
-  variant = 'primary',
+  variant = 'button',
   type = 'button',
   href,
   disabled = false,
+  active = false,
+  class: classNameProp,
   ...rest
 } = Astro.props
 
 const base = clsx(
-  'inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors',
-  'focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
+  'inline-flex items-center justify-center rounded-md px-2 py-1.5 md:py-0.5 font-medium duration-200 border',
+  'text-sm md:text-base',
 )
 
-const variants: Record<string, string> = {
-  primary:
-    'bg-app-brand-primary text-white hover:bg-app-brand-primary/90 focus:ring-app-brand-primary',
-  secondary:
-    'bg-app-surface text-app-text border border-app-border hover:bg-app-surface/80 focus:ring-app-text',
-  link: 'text-app-brand-primary underline-offset-4 hover:underline focus:ring-app-brand-primary'
+const activeClasses = 'bg-app-brand-primary text-white border-transparent pointer-events-none'
+
+const disabledClasses = 'disabled:bg-transparent disabled:text-app-text-secondary disabled:pointer-events-none disabled:border-none'
+
+const submitClasses = 'border-none px-4 py-2 font-medium bg-app-brand-primary hover:bg-app-brand-secondary cursor-pointer not-dark:text-white'
+
+const variantStyles: Record<string, string> = {
+  button: 'bg-app-surface text-app-text border-app-border hover:bg-app-hover cursor-pointer',
+  link: 'text-app-text-secondary border-transparent hover:bg-app-hover cursor-pointer'
 }
 
-const className = clsx(base, variants[variant])
+const className = clsx(
+  base,
+  type === 'submit'
+    ? submitClasses
+    : active
+      ? activeClasses
+      : variantStyles[variant],
+  classNameProp,
+  disabledClasses && disabledClasses
+)
 ---
 
 {
@@ -37,6 +53,7 @@ const className = clsx(base, variants[variant])
     <a
       href={href}
       class={className}
+      {...rest}
     >
       <slot />
     </a>
@@ -50,4 +67,4 @@ const className = clsx(base, variants[variant])
       <slot />
     </button>
   )
-}
+  }

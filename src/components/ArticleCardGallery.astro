@@ -1,5 +1,7 @@
 ---
+import Button from './Button.astro'
 import ArticleCard from './ArticleCard.astro'
+import PaginationBar from './PaginationBar.astro'
 import { t } from '@/translations'
 import { QUERY_PARAM } from '@/modules/Shared/Infrastructure/Frontend/QueryParam'
 import { ARTICLES_PATH } from '@/modules/Shared/Infrastructure/Frontend/Paths'
@@ -22,10 +24,6 @@ const { lang, articles, page, hasNext, hasPrev, sortBy } = Astro.props
 const sortByTranslation = await t(lang, 'articles', 'article_card_gallery_sort_by_title')
 const sortByDateTranslation = await t(lang, 'articles', 'article_card_gallery_sort_by_date_title')
 const sortByRelevanceTranslation = await t(lang, 'articles', 'article_card_gallery_sort_by_relevance_title')
-const paginationAriaLabelTranslation = await t(lang, 'articles', 'article_card_gallery_aria_label_title')
-const paginationNextButtonTranslation = await t(lang, 'articles', 'article_card_gallery_pagination_next_button_title')
-const paginationPrevButtonTranslation = await t(lang, 'articles', 'article_card_gallery_pagination_previous_button_title')
-const paginationNButtonTranslation = await t(lang, 'articles', 'article_card_gallery_pagination_page_n_button_title', { pageNumber: page })
 const sectionTitleTranslation = await t(lang, 'articles', 'article_card_gallery_section_title')
 
 const sortOptionTranslations: Record<ArticleSortOption, string> = {
@@ -38,27 +36,41 @@ const sortOptionTranslations: Record<ArticleSortOption, string> = {
   <h2 id="articles-section-title" class="sr-only">
     {sectionTitleTranslation}
   </h2>
-  <div class="mb-4">
-    <label for="sort">
-      {sortByTranslation}
-    </label>
-    <select
-      id="sort"
-      name="sort"
-      onchange={`
-        const params = new URLSearchParams(window.location.search);
-        params.set('${QUERY_PARAM.PAGE}', '1');
-        params.set('${QUERY_PARAM.SORT}', this.value);
-        window.location.search = params.toString();
-      `}
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <span class="text-lead text-sm md:text-base text-app-text-secondary">
+      {sortByTranslation}:
+    </span>
+    <div
+      class="flex flex-wrap gap-2"
+      role="group"
       aria-label={sortByTranslation}
     >
-      { ARTICLE_SORT_OPTIONS.map((option) => (
-        <option value={option} selected={sortBy === option}>
-          { sortOptionTranslations[option] }
-        </option>
-      ))}
-    </select>
+      {ARTICLE_SORT_OPTIONS.map((option) => {
+        const isActive = sortBy === option
+
+        const inlineAction = `
+        const params = new URLSearchParams(window.location.search);
+        params.set('${QUERY_PARAM.PAGE}', '1');
+        params.set('${QUERY_PARAM.SORT}', '${option}'); 
+        window.location.search = params.toString();
+      `
+
+        return (
+          <Button
+            type="button"
+            variant="button"
+            aria-pressed={isActive ? 'true' : 'false'}
+            onclick={inlineAction}
+            active={isActive}
+          >
+            <span class="sr-only">
+              {sortByTranslation}
+            </span>
+            {sortOptionTranslations[option]}
+          </Button>
+        )
+      })}
+    </div>
   </div>
 
   <ul class="grid grid-cols-2 gap-2 md:gap-4 tb:grid-cols-3">
@@ -76,19 +88,11 @@ const sortOptionTranslations: Record<ArticleSortOption, string> = {
     ))}
   </ul>
 
-  <nav aria-label={paginationAriaLabelTranslation} class="mt-10 flex items-center justify-center">
-    {hasPrev && (
-      <a href={`?${QUERY_PARAM.PAGE}=${page - 1}&${QUERY_PARAM.SORT}=${sortBy}`}>
-        {paginationPrevButtonTranslation}
-      </a>
-    )}
-    <span aria-current="page">
-      {paginationNButtonTranslation}
-    </span>
-    {hasNext && (
-      <a href={`?${QUERY_PARAM.PAGE}=${page + 1}&${QUERY_PARAM.SORT}=${sortBy}`}>
-        {paginationNextButtonTranslation}
-      </a>
-    )}
-  </nav>
+  <PaginationBar
+    lang={lang}
+    page={page}
+    hasNext={hasNext}
+    hasPrev={hasPrev}
+    sortBy={sortBy}
+  />
 </section>

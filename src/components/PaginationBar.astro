@@ -1,0 +1,66 @@
+---
+import { t } from '@/translations'
+import { QUERY_PARAM } from '@/modules/Shared/Infrastructure/Frontend/QueryParam'
+import type { Locale } from '@/config/i18n.config'
+
+interface Props {
+  lang: Locale
+  page: number
+  hasNext: boolean
+  hasPrev: boolean
+  sortBy: string
+}
+
+const { lang, page, hasNext, hasPrev, sortBy } = Astro.props
+
+const labelNav = await t(lang, 'common', 'pagination_bar_aria_label')
+const labelPrev = await t(lang, 'common', 'pagination_bar_previous_button_title')
+const labelNext = await t(lang, 'common', 'pagination_bar_next_button_title')
+const labelPage = await t(lang, 'common', 'pagination_bar_current_page_button_title')
+
+const btnClass = 'flex items-center p-3 rounded-full transition-colors duration-200 border border-app-border bg-app-surface text-app-text hover:bg-app-hover hover:text-app-brand-primary'
+---
+
+<nav
+  aria-label={labelNav}
+  role="navigation"
+  class="mt-10 flex items-center justify-center gap-4 border-t pt-4 border-app-border"
+>
+  {hasPrev && (
+    <a
+      href={`?${QUERY_PARAM.PAGE}=${page - 1}&${QUERY_PARAM.SORT}=${sortBy}`}
+      rel="prev"
+      class={btnClass}
+      aria-label={`${labelPrev} ${labelPage} ${page - 1}`}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </a>
+  )}
+
+  <div
+    class="flex flex-col items-center justify-center px-4"
+    aria-current="page"
+  >
+    <span class="text-xs md:text-sm uppercase tracking-wider text-app-text-secondary">
+      {labelPage}
+    </span>
+    <span class="text-lg font-bold text-app-brand-primary">
+      {page}
+    </span>
+  </div>
+
+  {hasNext && (
+    <a
+      href={`?${QUERY_PARAM.PAGE}=${page + 1}&${QUERY_PARAM.SORT}=${sortBy}`}
+      rel="next"
+      class={btnClass}
+      aria-label={`${labelNext} ${labelPage} ${page + 1}`}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </a>
+  )}
+</nav>
